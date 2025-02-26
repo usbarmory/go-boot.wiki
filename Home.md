@@ -1,6 +1,8 @@
 Hardware Compatibility List
 ===========================
 
+> :warning: this is a Work in Progress not meant for production use
+
 The following platforms have been successfully tested with native booting of a [GoBoot](https://github.com/usbarmory/go-boot) unikernel.
 
 | Brand  | Model                    | P/N        | Processor | BIOS                 | `IMAGE_BASE` |
