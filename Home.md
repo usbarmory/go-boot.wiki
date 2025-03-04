@@ -10,3 +10,6 @@ The following platforms have been successfully tested with native booting of a
 | Lenovo | ThinkPad X13 Gen 1       | 20T3S2WA00 | N2YET43W (1.32) | v2.70 -  0x1320 |  `40000000`  |
 |   Dell | Latitude 7410            | P119G001   |          1.24.0 | v2.70 - 0x50011 |  `40000000`  |
 |   Dell | Latitude 7480            | P73G001    |          1.38.0 | v2.60 - 0x5000b |  `40000000`  |
+
+As UEFI aims to provide a consistent environment, the unikernel should theoretically run under all UEFI
+environments, with the exception of `IMAGE_BASE` which might need adjustment.
