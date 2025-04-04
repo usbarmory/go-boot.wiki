@@ -13,7 +13,7 @@ Laptops
 
 | Brand  | Model                     | P/N           | BIOS            | UEFI Firmware |`IMAGE_BASE`|
 |--------|---------------------------|---------------|-----------------|---------------|------------|
-| Lenovo | ThinkPad X1 Carbon Gen 9  | 20XWCTO1WW    | N32ET52W (1.71) | v2.70  0x1680 | `10000000` |
+| Lenovo | ThinkPad X1 Carbon Gen 9  | 20XWCTO1WW    | N32ET52W (1.71) | v2.70  0x11710| `10000000` |
 | Lenovo | ThinkPad X13 Gen 1        | 20T3S2WA00    | N2YET43W (1.32) | v2.70  0x1320 | `10000000` |
 | Lenovo | ThinkPad X13 Gen 5        | 21LUCTO1WW    | N45ET19W (1.09) | v2.70  0x1090 | `10000000` |
 |   Dell | Latitude 7410             | P119G001      |          1.24.0 | v2.70 0x50011 | `00100000` |
