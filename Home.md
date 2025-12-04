@@ -30,4 +30,7 @@ Desktops
 Cloud Deployments
 =================
 
-* [Google Compute Engine deployments](https://github.com/usbarmory/go-boot/wiki/Google-Compute-Engine-deployments)
+The following sections provide helpers for execution of tamago/amd64 UEFI unikernels
+on cloud VM environments:
+
+* [Google Compute Engine](https://github.com/usbarmory/go-boot/wiki/Google-Compute-Engine)
