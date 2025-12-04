@@ -27,7 +27,7 @@ Desktops
 |-------------------|--------------------|-----------------------------|---------------|------------|
 | AMD Ryzen 5 2600X | Asus PRIME A320M-K | American Megatrends 5409    | v2.60 0x5000d | `10000000` |
 
-Documentation
-=============
+Cloud Deployments
+=================
 
-[Google Compute Engine deployments](https://github.com/usbarmory/go-boot/wiki/Google-Compute-Engine-deployments)
+* [Google Compute Engine deployments](https://github.com/usbarmory/go-boot/wiki/Google-Compute-Engine-deployments)
