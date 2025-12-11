@@ -26,12 +26,18 @@ sudo losetup -d ${LOOP_DEV}
 tar -cvzf go-boot-disk.raw.tar.gz disk.raw
 ```
 
+First of all a unique bucket name should be picked:
+
+```
+export BUCKET=go-boot-$(date +%s)-bucket
+```
+
 Upload of the raw image to a Google Cloud bucket and creation of
 a confidential instance:
 
 ```
-gcloud storage buckets create gs://go-boot-bucket
-gcloud storage cp go-boot-disk.raw.tar.gz gs://go-boot-bucket
+gcloud storage buckets create gs://$BUCKET
+gcloud storage cp go-boot-disk.raw.tar.gz gs://$BUCKET
 gcloud compute images create go-boot-image \
     --source-uri gs://go-boot-bucket/go-boot-disk.raw.tar.gz \
     --architecture=X86_64 \
@@ -57,8 +63,8 @@ gcloud compute instances get-serial-port-output go-boot-instance --zone=europe-w
 Clean up:
 
 ```
-gcloud storage rm gs://go-boot-bucket/go-boot-disk.raw.tar.gz
-gcloud storage buckets delete gs://go-boot-bucket
+gcloud storage rm gs://$BUCKET/go-boot-disk.raw.tar.gz
+gcloud storage buckets delete gs://$BUCKET
 gcloud compute instances stop go-boot-instance --zone europe-west3-a
 gcloud compute instances delete go-boot-instance --zone europe-west3-a
 gcloud compute images delete go-boot-image
