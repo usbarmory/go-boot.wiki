@@ -51,6 +51,7 @@ gcloud compute instances create go-boot-instance \
     --maintenance-policy=TERMINATE \
     --zone=europe-west3-a \
     --metadata="serial-port-enable=true" \
+    --private-network-ip 10.132.0.2 \
     --image=go-boot-image
 ```
 
