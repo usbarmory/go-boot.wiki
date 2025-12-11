@@ -61,7 +61,7 @@ Check the serial port output:
 gcloud compute instances get-serial-port-output go-boot-instance --zone=europe-west3-a --port=1
 ```
 
-Clean up:
+Stop and delete instance:
 
 ```
 gcloud storage rm gs://$BUCKET/go-boot-disk.raw.tar.gz
