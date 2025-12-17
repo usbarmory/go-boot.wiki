@@ -39,17 +39,14 @@ a confidential instance:
 gcloud storage buckets create gs://$BUCKET
 gcloud storage cp go-boot-disk.raw.tar.gz gs://$BUCKET
 gcloud compute images create go-boot-image \
-    --source-uri gs://go-boot-bucket/go-boot-disk.raw.tar.gz \
+    --source-uri gs://$BUCKET/go-boot-disk.raw.tar.gz \
     --architecture=X86_64 \
-    --guest-os-features=UEFI_COMPATIBLE,SEV_CAPABLE,SEV_SNP_CAPABLE
+    --guest-os-features=UEFI_COMPATIBLE
 
-# create, and start, an AMD SEV-SNP confidential instance
 gcloud compute instances create go-boot-instance \
-    --confidential-compute-type=SEV_SNP \
-    --machine-type=n2d-standard-2 \
-    --min-cpu-platform="AMD Milan" \
+    --machine-type=t2d-standard-1 \
     --maintenance-policy=TERMINATE \
-    --zone=europe-west3-a \
+    --zone=europe-west1-b \
     --metadata="serial-port-enable=true" \
     --private-network-ip 10.132.0.2 \
     --image=go-boot-image
@@ -58,7 +55,7 @@ gcloud compute instances create go-boot-instance \
 Check the serial port output:
 
 ```
-gcloud compute instances get-serial-port-output go-boot-instance --zone=europe-west3-a --port=1
+gcloud compute instances get-serial-port-output go-boot-instance --zone=europe-west1-b --port=1
 ```
 
 Stop and delete instance:
@@ -66,7 +63,7 @@ Stop and delete instance:
 ```
 gcloud storage rm gs://$BUCKET/go-boot-disk.raw.tar.gz
 gcloud storage buckets delete gs://$BUCKET
-gcloud compute instances stop go-boot-instance --zone europe-west3-a
-gcloud compute instances delete go-boot-instance --zone europe-west3-a
+gcloud compute instances stop go-boot-instance --zone europe-west1-b
+gcloud compute instances delete go-boot-instance --zone europe-west1-b
 gcloud compute images delete go-boot-image
 ```
