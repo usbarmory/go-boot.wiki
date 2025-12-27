@@ -2,6 +2,19 @@ The following example demonstrates how to create a UEFI-bootable image
 for Google Compute Engine and deploy it using the Google Cloud CLI
 (though tools like [ops](https://github.com/nanovms/ops) can also be used).
 
+Set the following environment variables:
+
+```
+# /dev/loopX device for disk.raw
+export LOOP_DEV=/dev/loop0
+
+# mount point for disk.raw
+export MNT_POINT=/tmp/go-boot-disk/
+
+# unique gcloud bucket name
+export BUCKET=go-boot-$(date +%s)-bucket
+```
+
 Creation of the raw image:
 
 ```
@@ -10,26 +23,17 @@ make efi IMAGE_BASE=00100000 CONSOLE=text
 
 dd if=/dev/zero of=disk.raw bs=1M count=100
 sudo losetup -f disk.raw
-# IMPORTANT: before proceeding with the next command ensure
-# the ${LOOP_DEV} is reflecting the correct /dev/loopX device
-# pointing to disk.raw (see losetup -l)
-sudo mkfs.vfat -F 32 ${LOOP_DEV}
-sudo mount ${LOOP_DEV} /mnt/
-sudo mkdir -p /mnt/EFI/BOOT
-sudo cp go-boot.efi /mnt/EFI/BOOT/BOOTX64.EFI
+sudo mkfs.vfat -F 32 $LOOP_DEV
+sudo mount $LOOP_DEV $MNT_POINT
+sudo mkdir -p $MNT_POINT/EFI/BOOT
+sudo cp go-boot.efi $MNT_POINT/EFI/BOOT/BOOTX64.EFI
 # confidential VMs are always loading the EFI image from shimx64.efi
 # regardless of Secure Boot configuration
-sudo cp go-boot.efi /mnt/EFI/BOOT/shimx64.efi
-sudo umount /mnt
+sudo cp go-boot.efi $MNT_POINT/EFI/BOOT/shimx64.efi
 sudo sync
-sudo losetup -d ${LOOP_DEV}
+sudo umount -l $MNT_POINT
+sudo losetup -d $LOOP_DEV
 tar -cvzf go-boot-disk.raw.tar.gz disk.raw
-```
-
-First of all a unique bucket name should be picked:
-
-```
-export BUCKET=go-boot-$(date +%s)-bucket
 ```
 
 Upload of the raw image to a Google Cloud bucket and creation of
