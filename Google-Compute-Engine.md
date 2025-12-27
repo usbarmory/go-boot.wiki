@@ -19,7 +19,7 @@ Creation of the raw image:
 
 ```
 git clone https://github.com/usbarmory/go-boot && cd go-boot
-make efi IMAGE_BASE=00100000 CONSOLE=text
+make efi IMAGE_BASE=00100000 CONSOLE=com1
 
 dd if=/dev/zero of=disk.raw bs=1M count=100
 sudo losetup -f disk.raw
