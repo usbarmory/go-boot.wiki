@@ -34,4 +34,4 @@ The following sections provide helpers for execution of tamago/amd64 UEFI uniker
 on cloud VM environments:
 
 * [Google Compute Engine](https://github.com/usbarmory/go-boot/wiki/Google-Compute-Engine)
-* [Google Compute Engine - Confidential VM w/ AMD SEV-SNP](https://github.com/usbarmory/go-boot/wiki/Google-Compute-Engine-Confidential)
+* [Google Compute Engine - Confidential VM (AMD SEV-SNP)](https://github.com/usbarmory/go-boot/wiki/Google-Compute-Engine-Confidential)
