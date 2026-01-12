@@ -1,6 +1,7 @@
 
 The TamaGo [sev](https://github.com/usbarmory/tamago/tree/development/kvm/sev)
-package in combination with go-boot UEFI context allows execution under
+package in combination with [go-boot](https://github.com/usbarmory/go-boot/)
+UEFI context allows execution under
 [AMD Secure Encrypted Virtualization](https://www.amd.com/en/developer/sev.html).
 
 The `sev` command allows to inspect features availability:
