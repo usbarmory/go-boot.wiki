@@ -8,6 +8,7 @@ The `sev` command allows to inspect features availability:
 
 ```
 > sev
+
 SEV ................: true
 SEV-ES .............: true
 SEV-SNP ............: true
@@ -18,10 +19,10 @@ Secrets Page .......: 0x80d000 (4096 bytes)
 Secrets Version ....: 4
 TSC Factor .........: 0xc8
 Launch Mitigations .: 0xb
-VMPCK0 .............: 0xaf -- 0x6d
-VMPCK1 .............: 0x40 -- 0x6e
-VMPCK2 .............: 0x04 -- 0x44
-VMPCK3 .............: 0xbe -- 0x08
+VMPCK0 .............: 0x07 -- 0x24
+VMPCK1 .............: 0x94 -- 0x7e
+VMPCK2 .............: 0xf6 -- 0x6f
+VMPCK3 .............: 0xfb -- 0x6c
 ```
 
 The `sev-report` commands requests a signed attestation report from the AMD
@@ -29,19 +30,26 @@ Platform Security Processor (PSP):
 
 ```
 > sev-report
-Version ......: 5
-VMPL .........: 0
-SignatureAlgo : 1
-CurrentTCB ...: de1c000000000004
-ReportedTCB ..: de1c000000000004
-CommittedTCB .: de1c000000000004
-Measurement ..: 14195fde36852b69f2ac17166ebf3223351b1c34814f110339412652819073e061ed7c47e6e00d02a817aeb4992ce20d
-SignatureR ...: 8824406bf8a041b0783abc7ed0cd2237dfa3a58772b5f6bfca012e24a50dd08d5938b32099f66fe74ce4cc11fd165bc9
-SignatureS ...: e3a217c9cad1ba92246b92b55d1d8960b0de170367ddc540613aca3e6a1a5c190a7cb5666295307df15665d98530e6ac
+
+Version ............: 5
+VMPL ...............: 0
+SignatureAlgo ......: 1
+CurrentTCB .........: de1c000000000004
+Measurement ........: 14195fde36852b69f2ac17166ebf3223351b1c34814f110339412652819073e061ed7c47e6e00d02a817aeb4992ce20d
+ReportedTCB ........: de1c000000000004
+CommittedTCB .......: de1c000000000004
+Launch  Mitigations : 0xb
+Current Mitigations : 0xb
+SignatureR .........: 4ca6022926946fcc5434d511c67174f942dae57f1027288ac87cc6c90bf7e6bd16f3e324292ad3a1896048fa83a71cdb
+SignatureS .........: 4d93c6d2cfceb8374b9b915f15e84a727e509c61845829598e08e38054ae6a02bb388e94faf0e85ea69aa7138e697634
 ```
 
-The following example demonstrates how to create a UEFI-bootable image
-for a Confidential VM (AMD SEV-SNP) under Google Compute Engine and deploy it using the Google Cloud CLI.
+The `sev-report-raw` returns a raw report suitable for verification with
+[go-sev-guest](https://github.com/google/go-sev-guest/tree/main/tools/check).
+
+The following example demonstrates how to create a UEFI-bootable image for a
+Confidential VM (AMD SEV-SNP) under Google Compute Engine and deploy it using
+the Google Cloud CLI.
 
 Set the following environment variables:
 
