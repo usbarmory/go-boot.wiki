@@ -1,3 +1,45 @@
+
+The TamaGo [sev](https://github.com/usbarmory/tamago/tree/development/kvm/sev)
+package in combination with go-boot UEFI context allows execution under
+[AMD Secure Encrypted Virtualization](https://www.amd.com/en/developer/sev.html).
+
+The `sev` command allows to inspect features availability:
+
+
+```
+> sev
+SEV ................: true
+SEV-ES .............: true
+SEV-SNP ............: true
+Encryption bit .....: 51
+SNP Version ........: 1
+
+Secrets Page .......: 0x80d000 (4096 bytes)
+Secrets Version ....: 4
+TSC Factor .........: 0xc8
+Launch Mitigations .: 0xb
+VMPCK0 .............: 0xaf -- 0x6d
+VMPCK1 .............: 0x40 -- 0x6e
+VMPCK2 .............: 0x04 -- 0x44
+VMPCK3 .............: 0xbe -- 0x08
+```
+
+The `sev-report` commands requests a signed attestation report from the AMD
+Platform Security Processor (PSP):
+
+```
+> sev-report
+Version ......: 5
+VMPL .........: 0
+SignatureAlgo : 1
+CurrentTCB ...: de1c000000000004
+ReportedTCB ..: de1c000000000004
+CommittedTCB .: de1c000000000004
+Measurement ..: 14195fde36852b69f2ac17166ebf3223351b1c34814f110339412652819073e061ed7c47e6e00d02a817aeb4992ce20d
+SignatureR ...: 8824406bf8a041b0783abc7ed0cd2237dfa3a58772b5f6bfca012e24a50dd08d5938b32099f66fe74ce4cc11fd165bc9
+SignatureS ...: e3a217c9cad1ba92246b92b55d1d8960b0de170367ddc540613aca3e6a1a5c190a7cb5666295307df15665d98530e6ac
+```
+
 The following example demonstrates how to create a UEFI-bootable image
 for a Confidential VM (AMD SEV-SNP) under Google Compute Engine and deploy it using the Google Cloud CLI.
 
