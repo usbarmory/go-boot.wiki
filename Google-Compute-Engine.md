@@ -59,7 +59,7 @@ gcloud compute instances create go-boot-instance \
 Connect to go-boot serial console:
 
 ```
-gcloud compute connect-to-serial-port tamago-example --zone=europe-west1-b --port=1
+gcloud compute connect-to-serial-port go-boot-instance --zone=europe-west1-b --port=1
 ```
 
 Stop and delete instance:

@@ -100,18 +100,18 @@ gcloud compute images create go-boot-image \
 gcloud compute instances create go-boot-instance \
     --machine-type=n2d-standard-2 \
     --confidential-compute-type=SEV_SNP \
-    --min-cpu-platform="AMD Milan"
+    --min-cpu-platform="AMD Milan" \
     --maintenance-policy=TERMINATE \
     --zone=europe-west3-a \
     --metadata="serial-port-enable=1" \
-    --private-network-ip 10.156.0.2
+    --private-network-ip 10.156.0.2 \
     --image=go-boot-image
 ```
 
 Connect to go-boot serial console:
 
 ```
-gcloud compute connect-to-serial-port tamago-example --zone=europe-west3-a --port=1
+gcloud compute connect-to-serial-port go-boot-instance --zone=europe-west3-a --port=1
 ```
 
 Stop and delete instance:
