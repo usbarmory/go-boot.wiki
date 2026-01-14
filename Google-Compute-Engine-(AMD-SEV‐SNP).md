@@ -9,7 +9,6 @@ The `sev` command allows to inspect features availability:
 
 ```
 > sev
-
 SEV ................: true
 SEV-ES .............: true
 SEV-SNP ............: true
@@ -31,7 +30,6 @@ Platform Security Processor (PSP):
 
 ```
 > sev-report
-
 Version ............: 5
 VMPL ...............: 0
 SignatureAlgo ......: 1
@@ -98,7 +96,7 @@ gcloud compute images create go-boot-image \
     --guest-os-features=UEFI_COMPATIBLE,SEV_SNP_CAPABLE
 
 gcloud compute instances create go-boot-instance \
-    --machine-type=n2d-standard-2 \
+    --machine-type=n2d-standard-4 \
     --confidential-compute-type=SEV_SNP \
     --min-cpu-platform="AMD Milan" \
     --maintenance-policy=TERMINATE \
