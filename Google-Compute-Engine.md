@@ -1,6 +1,7 @@
 The following example demonstrates how to create a UEFI-bootable image
-for Google Compute Engine and deploy it using the Google Cloud CLI
-(though tools like [ops](https://github.com/nanovms/ops) can also be used).
+for Google Compute Engine and deploy it using the Google Cloud CLI.
+
+For Confidential VMs see the [AMD SEV-SNP version](https://github.com/usbarmory/go-boot/wiki/Google-Compute-Engine-(AMD-SEV%E2%80%90SNP)).
 
 Set the following environment variables:
 
