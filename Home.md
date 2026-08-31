@@ -25,6 +25,7 @@ Desktops
 
 | CPU               | Mainboard                | BIOS                        | UEFI Firmware |`IMAGE_BASE`|
 |-------------------|--------------------------|-----------------------------|---------------|------------|
+| AMD Ryzen 5 4500  | Asus TUF B550-PLUS       | American Megatrends 3636    | v.270 0x50011 | `10000000` |
 | AMD Ryzen 5 2600X | Asus PRIME A320M-K       | American Megatrends 5409    | v2.60 0x5000d | `10000000` |
 | Intel i5-8500T    | Dell OptiPlex 7060 Micro | Dell 1.32.0                 | v2.70 0x5000d | `10000000` |
 
