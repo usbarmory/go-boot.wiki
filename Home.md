@@ -13,6 +13,7 @@ Laptops
 
 | Brand  | Model                     | P/N           | BIOS            | UEFI Firmware |`IMAGE_BASE`|
 |--------|---------------------------|---------------|-----------------|---------------|------------|
+| Lenovo | ThinkPad T14 Gen 6 (AMD)  | 21QKS29600    | R2XET39W (1.19) | v2.70  0x1190 | `10000000` |
 | Lenovo | ThinkPad X1 Carbon Gen 9  | 20XWCTO1WW    | N32ET99W (1.75) | v2.70  0x1750 | `10000000` |
 | Lenovo | ThinkPad X13 Gen 1        | 20T3S2WA00    | N2YET43W (1.32) | v2.70  0x1320 | `10000000` |
 | Lenovo | ThinkPad X13 Gen 5        | 21LUCTO1WW    | N45ET19W (1.09) | v2.70  0x1090 | `10000000` |
